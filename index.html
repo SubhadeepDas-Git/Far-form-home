@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Far From Home — Making your first months at LPU easier</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand" id="brand-home-btn" role="button" tabindex="0" title="Return to Home">
+        <span class="brand-icon">🧭</span>
+        <div class="brand-text">
+          <span class="brand-title">FAR FROM HOME</span>
+          <span class="brand-badge" id="header-role-badge">DT Prototype • Step 15</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Student Navigation (Guest & Logged-in Student) -->
+        <nav id="student-nav-bar" class="student-nav hidden" aria-label="Student navigation">
+          <button type="button" class="snav-btn active" data-snav="home">Home</button>
+          <button type="button" class="snav-btn" data-snav="explore">Explore</button>
+          <button type="button" class="snav-btn" data-snav="support">Support</button>
+          <button type="button" class="snav-btn hidden" data-snav="my-questions" id="snav-my-questions">My Questions</button>
+          <button type="button" class="snav-btn hidden" data-snav="profile" id="snav-profile">Profile</button>
+          <button type="button" class="snav-btn primary-pill" data-snav="login" id="snav-login">Login</button>
+          <button type="button" class="snav-btn danger-pill hidden" data-snav="logout" id="snav-logout">Logout</button>
+        </nav>
+
+        <button id="btn-switch-role" class="header-btn hidden" title="Return to Role Selection">
+          <span class="btn-icon">🔄</span>
+          <span class="btn-label">Role Gate</span>
+        </button>
+        <button id="view-toggle-btn" class="header-btn hidden" title="Toggle device frame preview">
+          <span class="btn-icon">📱</span>
+          <span class="btn-label">Mobile Frame</span>
+        </button>
+        <button id="dt-companion-btn" class="header-btn highlight-btn" title="Open Design Thinking Step 16 Testing Sheet">
+          <span class="btn-icon">📋</span>
+          <span class="btn-label">DT Concept & Test</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stepper Navigation Progress Bar (Student Role Only) -->
+    <nav class="stepper-nav hidden" id="stepper-nav" aria-label="Prototype progress">
+      <div class="stepper-track">
+        <div class="step-node active" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-text">Home</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-node" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-text">Situation</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-node" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-text">Context</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-node" data-step="4">
+          <span class="step-num">4</span>
+          <span class="step-text">Guidance</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-node" data-step="5">
+          <span class="step-num">5</span>
+          <span class="step-text">Human Help</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Viewport Wrapper -->
+  <main class="app-wrapper">
+
+    <!-- ========================================== -->
+    <!-- ENTRY SCREEN: ROLE SELECTION / ACCESS GATE -->
+    <!-- ========================================== -->
+    <section id="role-selection-view" class="role-gate-container">
+      <div class="role-gate-header">
+        <div class="welcome-chip">🧭 LPU International Student Support</div>
+        <h1 class="role-gate-title">FAR FROM HOME</h1>
+        <p class="role-gate-subtitle">How would you like to continue?</p>
+      </div>
+
+      <div class="role-cards-grid role-cards-3">
+        <!-- Guest Student Card -->
+        <div class="role-card role-card-student">
+          <div class="role-card-icon">👨‍🎓</div>
+          <h2 class="role-card-title">Student — Explore as Guest</h2>
+          <p class="role-card-desc">No login required for basic guidance.</p>
+          <ul class="role-perm-list">
+            <li>✓ Browse all 6 campus help categories</li>
+            <li>✓ View food photos, ingredients &amp; spice levels</li>
+            <li>✓ Follow step-by-step guidance &amp; contacts</li>
+          </ul>
+          <button id="btn-enter-guest" class="primary-btn">
+            <span>Explore as Guest</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+
+        <!-- Logged-in Student Card -->
+        <div class="role-card role-card-student-auth">
+          <div class="role-card-icon">🔐</div>
+          <h2 class="role-card-title">Student Login</h2>
+          <p class="role-card-desc">Required only for questions, requests and personal features.</p>
+          <ul class="role-perm-list">
+            <li>✓ Raise a question with optional photo</li>
+            <li>✓ Track question &amp; help request answers</li>
+            <li>✓ Save bookmarked guidance &amp; profile</li>
+          </ul>
+          <button id="btn-enter-student-login" class="secondary-btn student-auth-cta-btn">
+            <span>Login / Create Account</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+
+        <!-- Service Provider Card -->
+        <div class="role-card role-card-provider">
+          <div class="role-card-icon">🧑‍💼</div>
+          <h2 class="role-card-title">Service Provider</h2>
+          <p class="role-card-desc">Authorized helpers only. Secure login required.</p>
+          <ul class="role-perm-list">
+            <li>✓ Manage mess foods, photos &amp; spice levels</li>
+            <li>✓ Update questions, guidance &amp; contacts</li>
+            <li>✓ Review and answer student questions</li>
+          </ul>
+          <button id="btn-enter-provider" class="secondary-btn provider-cta-btn">
+            <span>Secure Login</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="role-gate-note">Help should be accessible immediately — Student accounts are optional for browsing guidance.</p>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ROLE 1: EXISTING STUDENT EXPERIENCE        -->
+    <!-- ========================================== -->
+    <div class="device-container hidden" id="device-container">
+
+      <!-- ========================================== -->
+      <!-- SCREEN 1: HOME                             -->
+      <!-- ========================================== -->
+      <section id="screen-home" class="screen-view active">
+        <div class="screen-header">
+          <div class="welcome-chip">👋 Welcome to LPU International Guide</div>
+          <h1 class="main-title">Far From Home</h1>
+          <p class="main-subtitle">Making your first months at LPU easier.</p>
+          <div class="point-of-need-banner">
+            <span class="pulse-dot"></span>
+            <span><strong>Point-of-Need Guidance:</strong> Clear help at the exact moment you encounter the unfamiliar.</span>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <h2 class="question-heading">“What do you need help with today?”</h2>
+          <p class="question-sub">Select an area to get instant, situation-specific guidance.</p>
+        </div>
+
+        <div class="category-grid" role="radiogroup" aria-label="Help categories">
+          <!-- Food & Mess -->
+          <div class="category-card selected" data-cat="food" tabindex="0" role="radio" aria-checked="true">
+            <div class="category-icon-wrap">
+              <span class="cat-icon">🍛</span>
+            </div>
+            <div class="category-info">
+              <div class="category-title">Food & Mess</div>
+              <div class="category-desc">Mess food, spice levels, ingredients & vegetarian options</div>
+            </div>
+            <div class="selection-check">✓</div>
+          </div>
+
+          <!-- Banking -->
+          <div class="category-card" data-cat="banking" tabindex="0" role="radio" aria-checked="false">
+            <div class="category-icon-wrap">
+              <span class="cat-icon">🏦</span>
+            </div>
+            <div class="category-info">
+              <div class="category-title">Banking</div>
+              <div class="category-desc">Opening an Indian account, transfers, docs & campus branches</div>
+            </div>
+            <div class="selection-check">✓</div>
+          </div>
+
+          <!-- SIM & Recharge -->
+          <div class="category-card" data-cat="sim" tabindex="0" role="radio" aria-checked="false">
+            <div class="category-icon-wrap">
+              <span class="cat-icon">📱</span>
+            </div>
+            <div class="category-info">
+              <div class="category-title">SIM & Recharge</div>
+              <div class="category-desc">Choosing a telecom plan, passport KYC, recharges & validity</div>
+            </div>
+            <div class="selection-check">✓</div>
+          </div>
+
+          <!-- Accommodation -->
+          <div class="category-card" data-cat="accommodation" tabindex="0" role="radio" aria-checked="false">
+            <div class="category-icon-wrap">
+              <span class="cat-icon">🏠</span>
+            </div>
+            <div class="category-info">
+              <div class="category-title">Accommodation</div>
+              <div class="category-desc">Hostel room issues, mess changes, flats, caretakers & rules</div>
+            </div>
+            <div class="selection-check">✓</div>
+          </div>
+
+          <!-- Documents & Procedures -->
+          <div class="category-card" data-cat="documents" tabindex="0" role="radio" aria-checked="false">
+            <div class="category-icon-wrap">
+              <span class="cat-icon">📄</span>
+            </div>
+            <div class="category-info">
+              <div class="category-title">Documents & Procedures</div>
+              <div class="category-desc">FRRO verification, Bonafide certificates, visa registration</div>
+            </div>
+            <div class="selection-check">✓</div>
+          </div>
+
+          <!-- Making Connections -->
+          <div class="category-card" data-cat="connections" tabindex="0" role="radio" aria-checked="false">
+            <div class="category-icon-wrap">
+              <span class="cat-icon">🤝</span>
+            </div>
+            <div class="category-info">
+              <div class="category-title">Making Connections</div>
+              <div class="category-desc">Peer buddies, international student events, clubs & seniors</div>
+            </div>
+            <div class="selection-check">✓</div>
+          </div>
+        </div>
+
+        <div class="screen-footer">
+          <button id="btn-get-started" class="primary-btn pulse-glow">
+            <span>GET STARTED</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <p class="footer-note">Designed for international students standing at unfamiliar moments on campus.</p>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SCREEN 2: SITUATION SELECTION              -->
+      <!-- ========================================== -->
+      <section id="screen-situation" class="screen-view">
+        <div class="screen-nav-bar">
+          <button class="back-link-btn" data-target="home">← Back to Categories</button>
+          <span class="current-cat-badge" id="situation-cat-badge">🍛 Food & Mess</span>
+        </div>
+
+        <div class="screen-header">
+          <h2 class="section-title">“What are you facing?”</h2>
+          <p class="section-subtitle">Pick the exact question or dilemma you have right now.</p>
+        </div>
+
+        <!-- Food Specific Item Selector (When Food is chosen) -->
+        <div id="food-item-picker" class="item-picker-box">
+          <label for="food-select-dropdown" class="picker-label">Currently looking at a specific dish?</label>
+          <div class="dropdown-wrapper">
+            <select id="food-select-dropdown" class="styled-select">
+              <option value="rajma">Rajma Chawal (Kidney Beans & Rice)</option>
+              <option value="paneer">Paneer Butter Masala (Cottage Cheese Curry)</option>
+              <option value="sambar">Sambar Rice (Lentil & Vegetable Stew)</option>
+              <option value="dal">Dal Tadka & Roti (Yellow Lentil & Flatbread)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dynamic Situation Options List -->
+        <div class="situation-list" id="situation-options-list" role="radiogroup" aria-label="Specific situations">
+          <!-- Dynamic cards injected via JS -->
+        </div>
+
+        <div class="screen-footer">
+          <button id="btn-situation-continue" class="primary-btn">
+            <span>CONTINUE</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button class="text-link-btn" data-target="home">Cancel & return to home</button>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SCREEN 3: CONTEXT / INFORMATION            -->
+      <!-- ========================================== -->
+      <section id="screen-context" class="screen-view">
+        <div class="screen-nav-bar">
+          <button class="back-link-btn" data-target="situation">← Back to Situation</button>
+          <span class="current-cat-badge" id="context-cat-badge">🍛 Food & Mess</span>
+        </div>
+
+        <!-- Dynamic Context Card Container -->
+        <div id="context-card-container" class="context-card">
+          <!-- Injected via JS based on selected category & item -->
+        </div>
+
+        <div class="context-reassurance-box">
+          <div class="reassurance-icon">💡</div>
+          <div class="reassurance-text">
+            <strong>Not sure?</strong>
+            <span id="reassurance-msg">You can always ask the mess staff about today's preparation.</span>
+          </div>
+        </div>
+
+        <!-- Personal Action Utility Strip (Bookmark + Raise a Question) -->
+        <div class="student-action-strip">
+          <button type="button" id="btn-bookmark-context" class="strip-action-btn">
+            <span>🔖</span>
+            <span id="bookmark-context-label">Save Guidance</span>
+          </button>
+          <div class="strip-question-cta">
+            <span class="strip-q-text">❓ Don't understand something?</span>
+            <button type="button" class="strip-ask-btn" data-open-ask="context">Ask a Question</button>
+          </div>
+        </div>
+
+        <div class="screen-footer">
+          <button id="btn-context-action" class="primary-btn">
+            <span>WHAT SHOULD I DO?</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button class="text-link-btn" data-target="human">I'd rather speak to someone now</button>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SCREEN 4: STEP-BY-STEP GUIDANCE            -->
+      <!-- ========================================== -->
+      <section id="screen-guidance" class="screen-view">
+        <div class="screen-nav-bar">
+          <button class="back-link-btn" data-target="context">← Back to Context</button>
+          <span class="current-cat-badge" id="guidance-cat-badge">🍛 Food & Mess</span>
+        </div>
+
+        <div class="screen-header">
+          <h2 class="section-title">“What should I do?”</h2>
+          <p class="section-subtitle">Follow this step-by-step guidance right now at your location.</p>
+        </div>
+
+        <!-- Step Sequence Container -->
+        <div class="guidance-flow" id="guidance-steps-container">
+          <!-- Step cards injected via JS -->
+        </div>
+
+        <div class="decision-box">
+          <div class="decision-prompt">
+            <span class="decision-icon">🎯</span>
+            <div class="decision-text">
+              <strong>Quick Confidence Check</strong>
+              <span>If you feel comfortable, go ahead and take the first step! If still in doubt, reach out below.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Action Utility Strip (Bookmark + Raise a Question) -->
+        <div class="student-action-strip">
+          <button type="button" id="btn-bookmark-guidance" class="strip-action-btn">
+            <span>🔖</span>
+            <span id="bookmark-guidance-label">Save Guidance</span>
+          </button>
+          <div class="strip-question-cta">
+            <span class="strip-q-text">❓ Still have a specific question?</span>
+            <button type="button" class="strip-ask-btn" data-open-ask="guidance">Ask a Question</button>
+          </div>
+        </div>
+
+        <div class="screen-footer action-footer">
+          <button id="btn-need-help" class="secondary-btn warning-tint">
+            <span>I STILL NEED HELP</span>
+            <span class="btn-icon">🤝</span>
+          </button>
+          <button id="btn-guidance-done" class="primary-btn success-tint">
+            <span>I Got It, Thanks! (Home)</span>
+            <span class="btn-icon">✓</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SCREEN 5: HUMAN SUPPORT                    -->
+      <!-- ========================================== -->
+      <section id="screen-human" class="screen-view">
+        <div class="screen-nav-bar">
+          <button class="back-link-btn" data-target="guidance">← Back to Guidance</button>
+          <span class="current-cat-badge" id="human-cat-badge">🍛 Food & Mess</span>
+        </div>
+
+        <div class="screen-header">
+          <div class="support-reassurance-chip">🤗 Human Support Is Always Available</div>
+          <h2 class="section-title">“Still need help?”</h2>
+          <p class="section-subtitle empathetic-text">
+            “That’s okay. You don’t have to figure everything out alone.”
+          </p>
+        </div>
+
+        <div class="support-cards-grid" id="human-cards-container">
+          <!-- 3 Support Cards (Mess/Frontline Staff, Senior Student, Support Staff) -->
+        </div>
+
+        <div class="phrases-toolkit" id="phrases-toolkit-box">
+          <div class="toolkit-header">
+            <span class="toolkit-icon">🗣️</span>
+            <strong>Quick Hindi / English Helper Phrases to Speak with Confidence:</strong>
+          </div>
+          <div class="phrase-pills" id="phrase-pills-list">
+            <!-- Dynamic helper phrases -->
+          </div>
+        </div>
+
+        <div class="student-action-strip" style="margin-bottom: 16px;">
+          <div class="strip-question-cta" style="width:100%; justify-content:space-between;">
+            <span class="strip-q-text">❓ Prefer writing your question to a helper?</span>
+            <button type="button" class="strip-ask-btn" data-open-ask="human">Ask a Question</button>
+          </div>
+        </div>
+
+        <div class="screen-footer">
+          <button id="btn-back-home" class="primary-btn">
+            <span>BACK TO HOME</span>
+            <span class="btn-arrow">↩</span>
+          </button>
+        </div>
+      </section>
+
+    </div><!-- /device-container -->
+
+    <!-- ========================================== -->
+    <!-- LOGGED-IN STUDENT PROFILE & REQUESTS VIEW  -->
+    <!-- ========================================== -->
+    <section id="student-profile-view" class="student-profile-container hidden" aria-label="Student Profile">
+      <div class="profile-top-nav">
+        <button type="button" id="btn-profile-back-guidance" class="back-link-btn">← Back to Guidance</button>
+        <button type="button" id="btn-profile-ask-question" class="sp-primary-btn">+ Ask a Question</button>
+      </div>
+
+      <div class="profile-header-card">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-summary">
+          <div class="welcome-chip" style="margin-bottom:4px;">MY PROFILE</div>
+          <h2 class="profile-name" id="profile-display-name">Student Name</h2>
+          <div class="profile-meta-grid" id="profile-meta-grid">
+            <!-- Email, Country, Programme, Year populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-tabs" role="tablist">
+        <button type="button" class="profile-tab active" data-ptab="questions">My Questions</button>
+        <button type="button" class="profile-tab" data-ptab="requests">My Requests</button>
+        <button type="button" class="profile-tab" data-ptab="saved">Saved Guidance</button>
+        <button type="button" class="profile-tab" data-ptab="settings">Account Settings</button>
+      </div>
+
+      <div id="student-profile-toast" class="sp-toast hidden" style="margin: 0 0 14px;"></div>
+
+      <!-- Profile Tab 1: My Questions -->
+      <div id="profile-panel-questions" class="profile-panel active">
+        <div class="profile-panel-head">
+          <h3>MY QUESTIONS</h3>
+          <span class="profile-panel-sub">Click any question to view its full details and helper response.</span>
+        </div>
+        <div id="profile-questions-list" class="profile-table-wrap">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Profile Tab 2: My Requests -->
+      <div id="profile-panel-requests" class="profile-panel">
+        <div class="profile-panel-head">
+          <h3>MY REQUESTS</h3>
+          <span class="profile-panel-sub">Track the progress of your submitted help requests.</span>
+        </div>
+        <div id="profile-requests-list" class="profile-cards-stack">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Profile Tab 3: Saved Guidance -->
+      <div id="profile-panel-saved" class="profile-panel">
+        <div class="profile-panel-head">
+          <h3>SAVED GUIDANCE</h3>
+          <span class="profile-panel-sub">Quick access to dishes and guides you bookmarked.</span>
+        </div>
+        <div id="profile-saved-list" class="profile-cards-stack">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Profile Tab 4: Account Settings -->
+      <div id="profile-panel-settings" class="profile-panel">
+        <div class="profile-settings-grid">
+          <form id="profile-edit-form" class="sp-question-block">
+            <h3 class="sp-sub-heading">Edit Profile</h3>
+            <div class="sp-form-row">
+              <label for="edit-prof-name" class="sp-label">Full Name</label>
+              <input type="text" id="edit-prof-name" class="sp-input" required>
+            </div>
+            <div class="sp-form-row">
+              <label for="edit-prof-country" class="sp-label">Country / Region</label>
+              <input type="text" id="edit-prof-country" class="sp-input" placeholder="e.g., Nigeria">
+            </div>
+            <div class="sp-form-grid-2">
+              <div class="sp-form-row">
+                <label for="edit-prof-year" class="sp-label">Year of Study</label>
+                <input type="text" id="edit-prof-year" class="sp-input" placeholder="e.g., 1st Year">
+              </div>
+              <div class="sp-form-row">
+                <label for="edit-prof-programme" class="sp-label">Programme</label>
+                <input type="text" id="edit-prof-programme" class="sp-input" placeholder="e.g., B.Tech">
+              </div>
+            </div>
+            <button type="submit" class="sp-primary-btn" style="margin-top:6px;">Save Profile Changes</button>
+          </form>
+
+          <form id="profile-password-form" class="sp-question-block">
+            <h3 class="sp-sub-heading">Change Password</h3>
+            <div class="sp-form-row">
+              <label for="edit-pw-current" class="sp-label">Current Password</label>
+              <input type="password" id="edit-pw-current" class="sp-input" required>
+            </div>
+            <div class="sp-form-row">
+              <label for="edit-pw-new" class="sp-label">New Password</label>
+              <input type="password" id="edit-pw-new" class="sp-input" required>
+            </div>
+            <div class="sp-form-row">
+              <label for="edit-pw-confirm" class="sp-label">Confirm New Password</label>
+              <input type="password" id="edit-pw-confirm" class="sp-input" required>
+            </div>
+            <div class="sp-card-actions" style="margin-top:8px; justify-content:space-between;">
+              <button type="submit" class="sp-action-btn">Update Password</button>
+              <button type="button" id="btn-settings-logout" class="sp-action-btn danger-outline">Logout</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ROLE 2: SERVICE PROVIDER DASHBOARD         -->
+    <!-- ========================================== -->
+    <section id="sp-dashboard-view" class="sp-dashboard hidden" aria-label="Service Provider Dashboard">
+      <!-- Dashboard Top Banner -->
+      <div class="sp-top-bar">
+        <div class="sp-heading-group">
+          <div class="sp-role-pill">🧑‍💼 Service Provider • Logged in as: <strong id="sp-logged-in-name">Helper</strong></div>
+          <h1 class="sp-title">SERVICE PROVIDER / HELPER DASHBOARD</h1>
+          <p class="sp-subtitle">Manage information that helps international students.</p>
+        </div>
+        <div class="sp-top-actions">
+          <button id="sp-reset-data-btn" class="sp-action-btn outline" title="Restore original sample prototype data">
+            <span>↺ Reset Demo Data</span>
+          </button>
+          <button id="sp-logout-btn" class="sp-action-btn danger-outline">
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Navigation Tabs -->
+      <nav class="sp-tabs" role="tablist" aria-label="Dashboard sections">
+        <button class="sp-tab active" data-tab="food" role="tab" aria-selected="true">
+          <span>🍛</span>
+          <span>Food</span>
+        </button>
+        <button class="sp-tab" data-tab="questions" role="tab" aria-selected="false">
+          <span>❓</span>
+          <span>Questions</span>
+        </button>
+        <button class="sp-tab" data-tab="guidance" role="tab" aria-selected="false">
+          <span>📚</span>
+          <span>Guidance</span>
+        </button>
+        <button class="sp-tab" data-tab="contacts" role="tab" aria-selected="false">
+          <span>👥</span>
+          <span>Contacts</span>
+        </button>
+        <button class="sp-tab" data-tab="student-questions" role="tab" aria-selected="false">
+          <span>📩</span>
+          <span>Student Questions</span>
+          <span id="sp-pending-q-badge" class="sp-tab-badge hidden">0</span>
+        </button>
+        <button class="sp-tab" data-tab="overview" role="tab" aria-selected="false">
+          <span>📊</span>
+          <span>Overview</span>
+        </button>
+      </nav>
+
+      <!-- Live Feedback Toast -->
+      <div id="sp-toast" class="sp-toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- ======================================== -->
+      <!-- TAB 1: FOOD MANAGEMENT                   -->
+      <!-- ======================================== -->
+      <div id="sp-panel-food" class="sp-panel active" role="tabpanel">
+        <div class="sp-panel-header">
+          <div>
+            <h2 class="sp-panel-title">FOOD MANAGEMENT</h2>
+            <p class="sp-panel-desc">Add, update, or remove mess dishes, photographs, ingredients, and spice levels. Changes appear immediately for students.</p>
+          </div>
+          <div class="sp-panel-controls">
+            <div class="sp-view-switch" role="group" aria-label="Food display format">
+              <button id="sp-food-view-cards" class="sp-view-btn active" type="button">Cards</button>
+              <button id="sp-food-view-table" class="sp-view-btn" type="button">Table</button>
+            </div>
+            <button id="sp-add-food-btn" class="sp-primary-btn">
+              <span>+ ADD FOOD</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sp-food-list-container" class="sp-food-grid">
+          <!-- Dynamically populated food cards or table -->
+        </div>
+      </div>
+
+      <!-- ======================================== -->
+      <!-- TAB 2: QUESTIONS & OPTIONS               -->
+      <!-- ======================================== -->
+      <div id="sp-panel-questions" class="sp-panel" role="tabpanel">
+        <div class="sp-panel-header">
+          <div>
+            <h2 class="sp-panel-title">QUESTIONS &amp; OPTIONS</h2>
+            <p class="sp-panel-desc">Manage the questions and situation options students see on Screen 2. Students have read-only access.</p>
+          </div>
+          <div class="sp-panel-controls">
+            <select id="sp-q-category-select" class="sp-select" aria-label="Select category for questions">
+              <option value="food">🍛 Food &amp; Mess</option>
+              <option value="banking">🏦 Banking</option>
+              <option value="sim">📱 SIM &amp; Recharge</option>
+              <option value="accommodation">🏠 Accommodation</option>
+              <option value="documents">📄 Documents &amp; Procedures</option>
+              <option value="connections">🤝 Making Connections</option>
+            </select>
+            <button id="sp-add-question-btn" class="sp-primary-btn">
+              <span>+ Add Question</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sp-questions-container" class="sp-questions-list">
+          <!-- Dynamically populated question cards and options -->
+        </div>
+      </div>
+
+      <!-- ======================================== -->
+      <!-- TAB 3: GUIDANCE MANAGEMENT               -->
+      <!-- ======================================== -->
+      <div id="sp-panel-guidance" class="sp-panel" role="tabpanel">
+        <div class="sp-panel-header">
+          <div>
+            <h2 class="sp-panel-title">GUIDANCE MANAGEMENT</h2>
+            <p class="sp-panel-desc">Add, edit, reorder, or remove the step-by-step actions students follow for each situation.</p>
+          </div>
+          <div class="sp-panel-controls">
+            <select id="sp-g-category-select" class="sp-select" aria-label="Select category for guidance">
+              <option value="food">🍛 Food &amp; Mess</option>
+              <option value="banking">🏦 Banking</option>
+              <option value="sim">📱 SIM &amp; Recharge</option>
+              <option value="accommodation">🏠 Accommodation</option>
+              <option value="documents">📄 Documents &amp; Procedures</option>
+              <option value="connections">🤝 Making Connections</option>
+            </select>
+            <select id="sp-g-food-select" class="sp-select" aria-label="Select food dish for guidance">
+              <!-- Populated dynamically when Food is selected -->
+            </select>
+            <button id="sp-add-step-btn" class="sp-primary-btn">
+              <span>+ Add Step</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sp-guidance-context-banner" id="sp-guidance-banner">
+          Editing guidance for: <strong>Food &amp; Mess → Rajma Chawal</strong>
+        </div>
+
+        <div id="sp-guidance-list" class="sp-guidance-editor-list">
+          <!-- Dynamically populated guidance steps with Up/Down/Edit/Delete -->
+        </div>
+      </div>
+
+      <!-- ======================================== -->
+      <!-- TAB 4: SUPPORT CONTACTS                  -->
+      <!-- ======================================== -->
+      <div id="sp-panel-contacts" class="sp-panel" role="tabpanel">
+        <div class="sp-panel-header">
+          <div>
+            <h2 class="sp-panel-title">SUPPORT CONTACTS</h2>
+            <p class="sp-panel-desc">Keep mess staff, international affairs officers, and senior peer helpers accurate for students.</p>
+          </div>
+          <div class="sp-panel-controls">
+            <select id="sp-c-category-select" class="sp-select" aria-label="Filter contacts by category">
+              <option value="all">All Categories</option>
+              <option value="food">🍛 Food &amp; Mess</option>
+              <option value="banking">🏦 Banking</option>
+              <option value="sim">📱 SIM &amp; Recharge</option>
+              <option value="accommodation">🏠 Accommodation</option>
+              <option value="documents">📄 Documents &amp; Procedures</option>
+              <option value="connections">🤝 Making Connections</option>
+            </select>
+            <button id="sp-add-contact-btn" class="sp-primary-btn">
+              <span>+ Add Contact</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sp-contacts-grid" class="sp-contacts-grid">
+          <!-- Dynamically populated support contact cards -->
+        </div>
+      </div>
+
+      <!-- ======================================== -->
+      <!-- TAB 5: STUDENT QUESTIONS (SUPPORT INBOX) -->
+      <!-- ======================================== -->
+      <div id="sp-panel-student-questions" class="sp-panel" role="tabpanel">
+        <div class="sp-panel-header">
+          <div>
+            <h2 class="sp-panel-title">📩 STUDENT QUESTIONS</h2>
+            <p class="sp-panel-desc">Review and answer questions raised by international students. Only privacy-safe details (display name/anonymous label, category, question, and attachment) are shown.</p>
+          </div>
+          <div class="sp-panel-controls">
+            <select id="sp-sq-filter-select" class="sp-select" aria-label="Filter student questions by status">
+              <option value="all">All Statuses</option>
+              <option value="Pending">🟡 Pending</option>
+              <option value="In Progress">🔵 In Progress</option>
+              <option value="Answered">🟢 Answered</option>
+              <option value="Closed">⚪ Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="sp-student-questions-list" class="sp-sq-list">
+          <!-- Dynamically populated privacy-safe student question cards -->
+        </div>
+      </div>
+
+      <!-- ======================================== -->
+      <!-- TAB 6: CONTENT OVERVIEW                  -->
+      <!-- ======================================== -->
+      <div id="sp-panel-overview" class="sp-panel" role="tabpanel">
+        <div class="sp-panel-header">
+          <div>
+            <h2 class="sp-panel-title">CONTENT OVERVIEW</h2>
+            <p class="sp-panel-desc">Live summary of guidance content published to the Student side.</p>
+          </div>
+        </div>
+
+        <div class="sp-stats-grid" id="sp-stats-grid">
+          <div class="sp-stat-card">
+            <span class="sp-stat-label">TOTAL FOOD ITEMS</span>
+            <span class="sp-stat-value" id="stat-food-count">0</span>
+            <span class="sp-stat-sub">Available in Food &amp; Mess</span>
+          </div>
+          <div class="sp-stat-card">
+            <span class="sp-stat-label">ACTIVE GUIDANCE ITEMS</span>
+            <span class="sp-stat-value" id="stat-guidance-count">0</span>
+            <span class="sp-stat-sub">Actionable steps across categories</span>
+          </div>
+          <div class="sp-stat-card">
+            <span class="sp-stat-label">SUPPORT CONTACTS</span>
+            <span class="sp-stat-value" id="stat-contacts-count">0</span>
+            <span class="sp-stat-sub">Verified human helpers</span>
+          </div>
+          <div class="sp-stat-card">
+            <span class="sp-stat-label">QUESTIONS / OPTIONS</span>
+            <span class="sp-stat-value" id="stat-questions-count">0</span>
+            <span class="sp-stat-sub">Student situation prompts</span>
+          </div>
+        </div>
+
+        <div class="sp-overview-lower">
+          <div class="sp-recent-card">
+            <h3 class="sp-sub-heading">Recently Updated</h3>
+            <ul id="sp-recent-list" class="sp-recent-list">
+              <!-- Populated dynamically -->
+            </ul>
+          </div>
+
+          <div class="sp-quick-actions-card">
+            <h3 class="sp-sub-heading">Quick Actions</h3>
+            <div class="sp-quick-btns">
+              <button class="sp-quick-btn" data-jump="food" data-action="add-food">
+                <span>🍛</span>
+                <span>Add a New Mess Dish &amp; Photo</span>
+              </button>
+              <button class="sp-quick-btn" data-jump="student-questions">
+                <span>📩</span>
+                <span>Review &amp; Answer Student Questions</span>
+              </button>
+              <button class="sp-quick-btn" data-jump="questions">
+                <span>❓</span>
+                <span>Edit Student Questions &amp; Options</span>
+              </button>
+              <button class="sp-quick-btn" data-jump="guidance">
+                <span>📚</span>
+                <span>Update Step-by-Step Guidance</span>
+              </button>
+              <button class="sp-quick-btn" data-jump="contacts">
+                <span>👥</span>
+                <span>Manage Human Support Contacts</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /sp-dashboard-view -->
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- SP MODAL 1: ADD / EDIT FOOD ITEM           -->
+  <!-- ========================================== -->
+  <div id="sp-food-modal" class="sp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sp-food-modal-title">
+    <div class="sp-modal-backdrop" data-close-modal="sp-food-modal"></div>
+    <div class="sp-modal-dialog">
+      <div class="sp-modal-header">
+        <h3 id="sp-food-modal-title" class="sp-modal-title">Add New Food</h3>
+        <button class="sp-modal-close" type="button" data-close-modal="sp-food-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="sp-food-form" class="sp-modal-body">
+        <input type="hidden" id="food-form-id">
+
+        <div class="sp-form-row">
+          <label for="food-form-name" class="sp-label">Food Name <span class="req">*</span></label>
+          <input type="text" id="food-form-name" class="sp-input" placeholder="e.g., Rajma Chawal" required>
+        </div>
+
+        <!-- Food Photo Upload & Preview -->
+        <div class="sp-form-row">
+          <label class="sp-label">Food Photo</label>
+          <div class="sp-photo-uploader">
+            <div id="food-photo-preview-box" class="sp-photo-preview empty">
+              <span class="photo-placeholder-text">📷 No food photo uploaded</span>
+            </div>
+            <div class="sp-photo-controls">
+              <input type="file" id="food-form-photo-input" accept="image/*" class="hidden-file-input">
+              <button type="button" id="btn-upload-photo" class="sp-action-btn">📷 Upload Photo</button>
+              <button type="button" id="btn-replace-photo" class="sp-action-btn outline hidden">🔄 Replace Photo</button>
+              <button type="button" id="btn-remove-photo" class="sp-action-btn danger-outline hidden">🗑 Remove Photo</button>
+            </div>
+            <p class="sp-help-text">Upload an image from your device (.jpg, .png, .webp). Preview appears immediately and will be shown to students.</p>
+          </div>
+        </div>
+
+        <div class="sp-form-row">
+          <label for="food-form-desc" class="sp-label">Short Description <span class="req">*</span></label>
+          <textarea id="food-form-desc" class="sp-textarea" rows="2" placeholder="Describe what the dish is in simple, friendly terms..." required></textarea>
+        </div>
+
+        <div class="sp-form-grid-2">
+          <div class="sp-form-row">
+            <label for="food-form-taste" class="sp-label">Taste</label>
+            <select id="food-form-taste" class="sp-select full">
+              <option value="Mild">Mild</option>
+              <option value="Savoury" selected>Savoury</option>
+              <option value="Sweet">Sweet</option>
+              <option value="Sour">Sour</option>
+              <option value="Spicy">Spicy</option>
+              <option value="Mixed">Mixed</option>
+            </select>
+          </div>
+
+          <div class="sp-form-row">
+            <label for="food-form-type" class="sp-label">Food Type</label>
+            <select id="food-form-type" class="sp-select full">
+              <option value="Vegetarian">Vegetarian</option>
+              <option value="Non-Vegetarian">Non-Vegetarian</option>
+              <option value="Egg">Egg</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Spice Level 1-5 -->
+        <div class="sp-form-row">
+          <label class="sp-label">Spice Level (1–5 Scale)</label>
+          <div class="sp-spice-selector" id="food-spice-selector" role="radiogroup" aria-label="Spice level">
+            <button type="button" class="spice-option" data-spice="1">🌶️ Very Mild</button>
+            <button type="button" class="spice-option active" data-spice="2">🌶️🌶️ Mild</button>
+            <button type="button" class="spice-option" data-spice="3">🌶️🌶️🌶️ Medium</button>
+            <button type="button" class="spice-option" data-spice="4">🌶️🌶️🌶️🌶️ Spicy</button>
+            <button type="button" class="spice-option" data-spice="5">🌶️🌶️🌶️🌶️🌶️ Very Spicy</button>
+          </div>
+        </div>
+
+        <!-- Multiple Ingredients -->
+        <div class="sp-form-row">
+          <label for="food-ingredient-input" class="sp-label">Main Ingredients</label>
+          <div class="sp-ingredient-adder">
+            <input type="text" id="food-ingredient-input" class="sp-input" placeholder="Type an ingredient (e.g., Kidney beans) and click Add">
+            <button type="button" id="btn-add-ingredient" class="sp-action-btn">+ Add</button>
+          </div>
+          <div id="food-ingredients-chips" class="sp-chips-wrap">
+            <!-- Ingredient tags populated by JS -->
+          </div>
+        </div>
+
+        <div class="sp-form-row">
+          <label for="food-form-extra" class="sp-label">Additional Information <span class="opt">(Optional)</span></label>
+          <textarea id="food-form-extra" class="sp-textarea" rows="2" placeholder="Helpful note for students (e.g., Ask staff for a small spoonful to taste first)"></textarea>
+        </div>
+
+        <div class="sp-modal-footer">
+          <button type="button" class="sp-action-btn outline" data-close-modal="sp-food-modal">Cancel</button>
+          <button type="submit" class="sp-primary-btn">Save Food</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SP MODAL 2: ADD / EDIT GUIDANCE STEP       -->
+  <!-- ========================================== -->
+  <div id="sp-step-modal" class="sp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sp-step-modal-title">
+    <div class="sp-modal-backdrop" data-close-modal="sp-step-modal"></div>
+    <div class="sp-modal-dialog compact">
+      <div class="sp-modal-header">
+        <h3 id="sp-step-modal-title" class="sp-modal-title">Add Guidance Step</h3>
+        <button class="sp-modal-close" type="button" data-close-modal="sp-step-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="sp-step-form" class="sp-modal-body">
+        <input type="hidden" id="step-form-index">
+        <div class="sp-form-row">
+          <label for="step-form-title" class="sp-label">Step Action Title <span class="req">*</span></label>
+          <input type="text" id="step-form-title" class="sp-input" placeholder="e.g., Check today's menu" required>
+        </div>
+        <div class="sp-form-row">
+          <label for="step-form-desc" class="sp-label">Step Explanation <span class="req">*</span></label>
+          <textarea id="step-form-desc" class="sp-textarea" rows="3" placeholder="Clear instruction for what the student should do..." required></textarea>
+        </div>
+        <div class="sp-form-row">
+          <label for="step-form-tip" class="sp-label">Helpful Tip <span class="opt">(Optional)</span></label>
+          <input type="text" id="step-form-tip" class="sp-input" placeholder="e.g., Tip: Curd is always available at the side counter.">
+        </div>
+        <div class="sp-modal-footer">
+          <button type="button" class="sp-action-btn outline" data-close-modal="sp-step-modal">Cancel</button>
+          <button type="submit" class="sp-primary-btn">Save Step</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SP MODAL 3: ADD / EDIT SUPPORT CONTACT     -->
+  <!-- ========================================== -->
+  <div id="sp-contact-modal" class="sp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sp-contact-modal-title">
+    <div class="sp-modal-backdrop" data-close-modal="sp-contact-modal"></div>
+    <div class="sp-modal-dialog compact">
+      <div class="sp-modal-header">
+        <h3 id="sp-contact-modal-title" class="sp-modal-title">Add Support Contact</h3>
+        <button class="sp-modal-close" type="button" data-close-modal="sp-contact-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="sp-contact-form" class="sp-modal-body">
+        <input type="hidden" id="contact-form-category-orig">
+        <input type="hidden" id="contact-form-index">
+
+        <div class="sp-form-grid-2">
+          <div class="sp-form-row">
+            <label for="contact-form-category" class="sp-label">Category</label>
+            <select id="contact-form-category" class="sp-select full">
+              <option value="food">🍛 Food &amp; Mess</option>
+              <option value="banking">🏦 Banking</option>
+              <option value="sim">📱 SIM &amp; Recharge</option>
+              <option value="accommodation">🏠 Accommodation</option>
+              <option value="documents">📄 Documents &amp; Procedures</option>
+              <option value="connections">🤝 Making Connections</option>
+            </select>
+          </div>
+          <div class="sp-form-row">
+            <label for="contact-form-icon" class="sp-label">Icon</label>
+            <select id="contact-form-icon" class="sp-select full">
+              <option value="👨‍🍳">👨‍🍳 Mess Staff</option>
+              <option value="🤝">🤝 Senior Student / Peer</option>
+              <option value="🏢">🏢 University Office</option>
+              <option value="🏦">🏦 Bank Officer</option>
+              <option value="📱">📱 Telecom Desk</option>
+              <option value="🏠">🏠 Hostel Caretaker</option>
+              <option value="📄">📄 Document Cell</option>
+              <option value="🎭">🎭 Student Affairs</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sp-form-row">
+          <label for="contact-form-title" class="sp-label">Display Heading <span class="req">*</span></label>
+          <input type="text" id="contact-form-title" class="sp-input" placeholder="e.g., ASK MESS STAFF" required>
+        </div>
+
+        <div class="sp-form-grid-2">
+          <div class="sp-form-row">
+            <label for="contact-form-name" class="sp-label">Contact Person Name</label>
+            <input type="text" id="contact-form-name" class="sp-input" placeholder="e.g., Ramesh Kumar">
+          </div>
+          <div class="sp-form-row">
+            <label for="contact-form-role" class="sp-label">Role <span class="req">*</span></label>
+            <input type="text" id="contact-form-role" class="sp-input" placeholder="e.g., Mess Staff" required>
+          </div>
+        </div>
+
+        <div class="sp-form-grid-2">
+          <div class="sp-form-row">
+            <label for="contact-form-phone" class="sp-label">Contact Details (Phone/Email)</label>
+            <input type="text" id="contact-form-phone" class="sp-input" placeholder="e.g., +91 98765-43210 / Desk 1">
+          </div>
+          <div class="sp-form-row">
+            <label for="contact-form-location" class="sp-label">Location</label>
+            <input type="text" id="contact-form-location" class="sp-input" placeholder="e.g., Hostel Mess Counter">
+          </div>
+        </div>
+
+        <div class="sp-form-row">
+          <label for="contact-form-desc" class="sp-label">How They Help <span class="req">*</span></label>
+          <textarea id="contact-form-desc" class="sp-textarea" rows="2" placeholder="Describe when a student should approach this person..." required></textarea>
+        </div>
+
+        <div class="sp-modal-footer">
+          <button type="button" class="sp-action-btn outline" data-close-modal="sp-contact-modal">Cancel</button>
+          <button type="submit" class="sp-primary-btn">Save Contact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: LOGIN REQUIRED PROMPT (GUEST GUARD) -->
+  <!-- ========================================== -->
+  <div id="login-required-modal" class="sp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="login-req-title">
+    <div class="sp-modal-backdrop" data-close-modal="login-required-modal"></div>
+    <div class="sp-modal-dialog compact">
+      <div class="sp-modal-header">
+        <h3 id="login-req-title" class="sp-modal-title">Login required</h3>
+        <button class="sp-modal-close" type="button" data-close-modal="login-required-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="sp-modal-body">
+        <div class="auth-notice-banner" id="login-req-action-note">Please log in to raise a question.</div>
+        <p class="auth-prompt-desc">
+          “You can explore Far From Home without an account. Please log in to raise a question or manage your requests.”
+        </p>
+        <div class="auth-prompt-actions">
+          <button type="button" id="btn-prompt-login" class="primary-btn">Login</button>
+          <button type="button" id="btn-prompt-register" class="secondary-btn">Create Account</button>
+          <button type="button" id="btn-prompt-continue" class="text-link-btn" data-close-modal="login-required-modal">Continue Exploring</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: STUDENT LOGIN & REGISTRATION        -->
+  <!-- ========================================== -->
+  <div id="student-auth-modal" class="sp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="student-auth-title">
+    <div class="sp-modal-backdrop" data-close-modal="student-auth-modal"></div>
+    <div class="sp-modal-dialog compact">
+      <div class="sp-modal-header">
+        <h3 id="student-auth-title" class="sp-modal-title">STUDENT LOGIN</h3>
+        <button class="sp-modal-close" type="button" data-close-modal="student-auth-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="sp-modal-body">
+        <!-- Student Login View -->
+        <form id="student-login-form" class="auth-form-stack">
+          <div id="student-login-error" class="auth-error-box hidden"></div>
+          <div id="student-forgot-info" class="auth-info-box hidden">
+            Simulated password reset: For this prototype, use demo account <strong>student@example.com</strong> / <strong>Student@123</strong> or create a new account.
+          </div>
+
+          <div class="sp-form-row">
+            <label for="stu-login-email" class="sp-label">Email <span class="req">*</span></label>
+            <input type="email" id="stu-login-email" class="sp-input" placeholder="student@example.com" required>
+          </div>
+          <div class="sp-form-row">
+            <label for="stu-login-password" class="sp-label">Password <span class="req">*</span></label>
+            <input type="password" id="stu-login-password" class="sp-input" placeholder="Enter your password" required>
+          </div>
+
+          <button type="submit" class="primary-btn">Login</button>
+
+          <div class="auth-sub-links">
+            <button type="button" id="btn-show-stu-register" class="text-link-btn">Create Account</button>
+            <button type="button" id="btn-stu-forgot" class="text-link-btn">Forgot Password?</button>
+          </div>
+
+          <div class="demo-cred-hint">
+            <span>Prototype Student Demo:</span> <code>student@example.com</code> / <code>Student@123</code>
+            <button type="button" id="btn-fill-demo-student" class="sp-action-btn xs outline">Fill Demo</button>
+          </div>
+
+          <div class="auth-guest-return">
+            <button type="button" id="btn-continue-as-guest" class="secondary-btn">← Continue as Guest</button>
+          </div>
+        </form>
+
+        <!-- Student Create Account View -->
+        <form id="student-register-form" class="auth-form-stack hidden">
+          <div id="student-register-error" class="auth-error-box hidden"></div>
+
+          <div class="sp-form-row">
+            <label for="stu-reg-name" class="sp-label">Full Name <span class="req">*</span></label>
+            <input type="text" id="stu-reg-name" class="sp-input" placeholder="e.g., Chidi Okafor" required>
+          </div>
+          <div class="sp-form-row">
+            <label for="stu-reg-email" class="sp-label">Email <span class="req">*</span></label>
+            <input type="email" id="stu-reg-email" class="sp-input" placeholder="you@example.com" required>
+          </div>
+          <div class="sp-form-grid-2">
+            <div class="sp-form-row">
+              <label for="stu-reg-password" class="sp-label">Password <span class="req">*</span></label>
+              <input type="password" id="stu-reg-password" class="sp-input" placeholder="Create password" required>
+            </div>
+            <div class="sp-form-row">
+              <label for="stu-reg-confirm" class="sp-label">Confirm Password <span class="req">*</span></label>
+              <input type="password" id="stu-reg-confirm" class="sp-input" placeholder="Repeat password" required>
+            </div>
+          </div>
+
+          <div class="sp-form-row">
+            <label for="stu-reg-country" class="sp-label">Country / Region <span class="opt">(Optional)</span></label>
+            <input type="text" id="stu-reg-country" class="sp-input" placeholder="e.g., Nigeria, Nepal, Uzbekistan">
+          </div>
+          <div class="sp-form-grid-2">
+            <div class="sp-form-row">
+              <label for="stu-reg-year" class="sp-label">Year of Study <span class="opt">(Optional)</span></label>
+              <input type="text" id="stu-reg-year" class="sp-input" placeholder="e.g., 1st Year">
+            </div>
+            <div class="sp-form-row">
+              <label for="stu-reg-programme" class="sp-label">Programme <span class="opt">(Optional)</span></label>
+              <input type="text" id="stu-reg-programme" class="sp-input" placeholder="e.g., B.Tech, MBA">
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn">Create Account</button>
+
+          <div class="auth-sub-links" style="justify-content:center;">
+            <button type="button" id="btn-show-stu-login" class="text-link-btn">Already have an account? Login</button>
+          </div>
+          <div class="auth-guest-return">
+            <button type="button" id="btn-reg-continue-guest" class="secondary-btn">← Continue as Guest</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ASK FOR HELP (RAISE A QUESTION)     -->
+  <!-- ========================================== -->
+  <div id="ask-question-modal" class="sp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="ask-help-title">
+    <div class="sp-modal-backdrop" data-close-modal="ask-question-modal"></div>
+    <div class="sp-modal-dialog compact">
+      <div class="sp-modal-header">
+        <h3 id="ask-help-title" class="sp-modal-title">ASK FOR HELP</h3>
+        <button class="sp-modal-close" type="button" data-close-modal="ask-question-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="sp-modal-body">
+        <form id="ask-question-form" class="auth-form-stack">
+          <div class="sp-form-row">
+            <label for="ask-q-category" class="sp-label">Category</label>
+            <select id="ask-q-category" class="sp-select full">
+              <option value="Food & Mess">🍛 Food &amp; Mess</option>
+              <option value="Banking">🏦 Banking</option>
+              <option value="SIM & Recharge">📱 SIM &amp; Recharge</option>
+              <option value="Accommodation">🏠 Accommodation</option>
+              <option value="Documents">📄 Documents</option>
+              <option value="Connections">🤝 Connections</option>
+              <option value="Other">❓ Other</option>
+            </select>
+          </div>
+
+          <div class="sp-form-row">
+            <label for="ask-q-text" class="sp-label">Question <span class="req">*</span></label>
+            <textarea id="ask-q-text" class="sp-textarea" rows="4" placeholder="What would you like to ask?" required></textarea>
+          </div>
+
+          <div class="sp-form-row">
+            <label class="sp-label">Add Photo <span class="opt">(Optional)</span></label>
+            <div class="sp-photo-uploader">
+              <div id="ask-photo-preview-box" class="sp-photo-preview empty" style="height:130px;">
+                <span class="photo-placeholder-text">📷 Attach a photo if relevant (e.g., unfamiliar food)</span>
+              </div>
+              <div class="sp-photo-controls">
+                <input type="file" id="ask-q-photo-input" accept="image/*" class="hidden-file-input">
+                <button type="button" id="btn-ask-upload-photo" class="sp-action-btn">📷 Add Photo</button>
+                <button type="button" id="btn-ask-remove-photo" class="sp-action-btn danger-outline hidden">🗑 Remove Photo</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="rubric-item" style="background:#FAFBFD;">
+            <input type="checkbox" id="ask-q-anonymous" checked>
+            <span class="rubric-text">Show my name as <strong>Anonymous Student</strong> to helpers (Privacy mode)</span>
+          </label>
+
+          <div class="sp-modal-footer">
+            <button type="button" class="sp-action-btn outline" data-close-modal="ask-question-modal">Cancel</button>
+            <button type="submit" class="sp-primary-btn">Submit Question</button>
+          </div>
+        </form>
+
+        <!-- Success Confirmation State -->
+        <div id="ask-question-success" class="ask-success-box hidden">
+          <div class="ask-success-icon">✅</div>
+          <h4>Question submitted successfully.</h4>
+          <p>“A relevant helper or service provider can review your question.”</p>
+          <div class="auth-prompt-actions" style="margin-top:12px;">
+            <button type="button" id="btn-ask-view-my-questions" class="primary-btn">View in My Questions</button>
+            <button type="button" class="secondary-btn" data-close-modal="ask-question-modal">Back to Guidance</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: STUDENT QUESTION DETAILS            -->
+  <!-- ========================================== -->
+  <div id="student-question-detail-modal" class="sp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="stu-q-detail-title">
+    <div class="sp-modal-backdrop" data-close-modal="student-question-detail-modal"></div>
+    <div class="sp-modal-dialog compact">
+      <div class="sp-modal-header">
+        <h3 id="stu-q-detail-title" class="sp-modal-title">Question Details</h3>
+        <button class="sp-modal-close" type="button" data-close-modal="student-question-detail-modal" aria-label="Close">✕</button>
+      </div>
+      <div id="stu-q-detail-body" class="sp-modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: SERVICE PROVIDER MANDATORY LOGIN    -->
+  <!-- ========================================== -->
+  <div id="sp-login-modal" class="sp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sp-login-title">
+    <div class="sp-modal-backdrop" data-close-modal="sp-login-modal"></div>
+    <div class="sp-modal-dialog compact">
+      <div class="sp-modal-header">
+        <h3 id="sp-login-title" class="sp-modal-title">SERVICE PROVIDER LOGIN</h3>
+        <button class="sp-modal-close" type="button" data-close-modal="sp-login-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="sp-login-form" class="sp-modal-body">
+        <div class="auth-notice-banner sp-warn">🔐 Authorized Service Providers &amp; Helpers Only</div>
+        <div id="sp-login-error" class="auth-error-box hidden"></div>
+        <div id="sp-forgot-info" class="auth-info-box hidden">
+          Simulated helper reset: Please use the Prototype Demo Credentials shown below to test Service Provider access.
+        </div>
+
+        <div class="sp-form-row">
+          <label for="sp-login-id" class="sp-label">Official Email / Service ID <span class="req">*</span></label>
+          <input type="text" id="sp-login-id" class="sp-input" placeholder="provider@farfromhome.demo" required>
+        </div>
+
+        <div class="sp-form-row">
+          <label for="sp-login-password" class="sp-label">Password <span class="req">*</span></label>
+          <input type="password" id="sp-login-password" class="sp-input" placeholder="Enter service password" required>
+        </div>
+
+        <div class="sp-login-options-row">
+          <label class="remember-check">
+            <input type="checkbox" id="sp-login-remember">
+            <span>Remember this device</span>
+          </label>
+          <button type="button" id="btn-sp-forgot" class="text-link-btn" style="padding:0;">Forgot Password?</button>
+        </div>
+
+        <button type="submit" class="primary-btn provider-cta-btn">Secure Login</button>
+
+        <div class="demo-cred-box">
+          <div class="demo-cred-title">Prototype Demo Credentials</div>
+          <div><strong>Service ID:</strong> <code>provider@farfromhome.demo</code></div>
+          <div><strong>Password:</strong> <code>Demo@1234</code></div>
+        </div>
+
+        <button type="button" class="text-link-btn" data-close-modal="sp-login-modal">← Back to Role Selection</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: SERVICE PROVIDER ANSWER STUDENT     -->
+  <!-- ========================================== -->
+  <div id="sp-answer-modal" class="sp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sp-answer-title">
+    <div class="sp-modal-backdrop" data-close-modal="sp-answer-modal"></div>
+    <div class="sp-modal-dialog compact">
+      <div class="sp-modal-header">
+        <h3 id="sp-answer-title" class="sp-modal-title">ANSWER STUDENT</h3>
+        <button class="sp-modal-close" type="button" data-close-modal="sp-answer-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="sp-answer-form" class="sp-modal-body">
+        <input type="hidden" id="sp-answer-qid">
+        <div id="sp-answer-question-preview" class="sp-answer-preview">
+          <!-- Privacy-safe student question details & attachment -->
+        </div>
+
+        <div class="sp-form-row">
+          <label for="sp-answer-status" class="sp-label">Status</label>
+          <select id="sp-answer-status" class="sp-select full">
+            <option value="Answered" selected>🟢 Answered</option>
+            <option value="In Progress">🔵 In Progress</option>
+            <option value="Closed">⚪ Closed</option>
+          </select>
+        </div>
+
+        <div class="sp-form-row">
+          <label for="sp-answer-text" class="sp-label">Your Response <span class="req">*</span></label>
+          <textarea id="sp-answer-text" class="sp-textarea" rows="4" placeholder="Write your response..." required></textarea>
+        </div>
+
+        <div class="sp-modal-footer">
+          <button type="button" class="sp-action-btn outline" data-close-modal="sp-answer-modal">Cancel</button>
+          <button type="submit" class="sp-primary-btn">Send Answer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- DESIGN THINKING STEP 16 TEST COMPANION     -->
+  <!-- ========================================== -->
+  <aside id="dt-tester-drawer" class="dt-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <span class="drawer-badge">DT Step 15 & 16</span>
+        <h3 class="drawer-title">Far From Home — Design Thinking Guide</h3>
+      </div>
+      <button id="dt-drawer-close" class="drawer-close-btn" aria-label="Close Design Thinking panel">✕</button>
+    </div>
+
+    <div class="drawer-content">
+      <!-- DT Foundation Chain -->
+      <div class="dt-section">
+        <h4 class="dt-sec-title">Core Design Thinking Alignment</h4>
+        <div class="dt-chain">
+          <div class="chain-box">
+            <span class="chain-tag">PROBLEM</span>
+            <p>International students encounter unfamiliar everyday situations (mess food, banking, SIM, FRRO, accommodation, social integration).</p>
+          </div>
+          <div class="chain-arrow">↓</div>
+          <div class="chain-box">
+            <span class="chain-tag">INSIGHT</span>
+            <p>“Students may have access to support, but they do not always have the right context and guidance at the exact moment they encounter something unfamiliar.”</p>
+          </div>
+          <div class="chain-arrow">↓</div>
+          <div class="chain-box">
+            <span class="chain-tag">HMW</span>
+            <p>“How might we provide international students with the right context and guidance when they encounter something unfamiliar for the first time?”</p>
+          </div>
+          <div class="chain-arrow">↓</div>
+          <div class="chain-box">
+            <span class="chain-tag">SOLUTION CONCEPT</span>
+            <p><strong>Point-of-Need Guidance</strong>: RIGHT INFO → RIGHT CONTEXT → RIGHT MOMENT → MORE CONFIDENCE → GREATER INDEPENDENCE</p>
+          </div>
+          <div class="chain-arrow">↓</div>
+          <div class="chain-box highlight">
+            <span class="chain-tag">PROTOTYPE FLOW</span>
+            <p><strong>Home → Situation → Context → Action → Human Help</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 16 Usability Testing Questions -->
+      <div class="dt-section">
+        <h4 class="dt-sec-title">Step 16 Testing Questions & Evaluator Rubric</h4>
+        <p class="dt-sec-sub">Use these questions during user testing with international students:</p>
+
+        <div class="rubric-checklist">
+          <label class="rubric-item">
+            <input type="checkbox" id="test-q1">
+            <span class="rubric-text"><strong>1. Speed & Clarity:</strong> Can the student find their problem quickly?</span>
+          </label>
+          <label class="rubric-item">
+            <input type="checkbox" id="test-q2">
+            <span class="rubric-text"><strong>2. Comprehension:</strong> Do they understand the information presented?</span>
+          </label>
+          <label class="rubric-item">
+            <input type="checkbox" id="test-q3">
+            <span class="rubric-text"><strong>3. Next Action:</strong> Do they clearly know what to do next?</span>
+          </label>
+          <label class="rubric-item">
+            <input type="checkbox" id="test-q4">
+            <span class="rubric-text"><strong>4. Human Support:</strong> Can they identify exactly whom to contact?</span>
+          </label>
+          <label class="rubric-item">
+            <input type="checkbox" id="test-q5">
+            <span class="rubric-text"><strong>5. Confidence:</strong> Does the guidance make them feel more confident?</span>
+          </label>
+          <label class="rubric-item">
+            <input type="checkbox" id="test-q6">
+            <span class="rubric-text"><strong>6. Usability:</strong> Is anything confusing, intimidating, or unnecessary?</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Tester Notes Pad -->
+      <div class="dt-section">
+        <h4 class="dt-sec-title">Interactive Tester Notes</h4>
+        <p class="dt-sec-sub">Type student reactions, quotes, and observations during test sessions:</p>
+        <textarea id="tester-notes-input" class="tester-textarea" placeholder="E.g., Student was standing at the mess counter. Felt reassured seeing the spice meter and phrase card..."></textarea>
+        <div class="notes-actions">
+          <button id="btn-save-notes" class="small-btn">Save Note Locally</button>
+          <button id="btn-clear-notes" class="small-btn outline">Clear</button>
+        </div>
+        <div id="notes-status" class="notes-status-text"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="dt-backdrop" class="drawer-backdrop"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
